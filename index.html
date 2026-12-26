@@ -13,7 +13,9 @@
       box-sizing: border-box;
     }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       background: #080812;
@@ -23,7 +25,7 @@
     }
 
     header {
-      padding: 20px 7%;
+      padding: 15px 7%;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -35,11 +37,16 @@
     }
 
     .logo {
-      font-size: 22px;
-      font-weight: bold;
-      background: linear-gradient(90deg, #a855f7, #3b82f6);
-      -webkit-background-clip: text;
-      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .logo img {
+      width: 160px;
+      height: 65px;
+      object-fit: contain;
+      display: block;
     }
 
     nav a {
@@ -49,7 +56,9 @@
       font-size: 14px;
     }
 
-    nav a:hover { color: #a855f7; }
+    nav a:hover {
+      color: #a855f7;
+    }
 
     .hero {
       min-height: 550px;
@@ -83,6 +92,7 @@
     .gradient-text {
       background: linear-gradient(90deg, #c084fc, #60a5fa);
       -webkit-background-clip: text;
+      background-clip: text;
       color: transparent;
     }
 
@@ -116,6 +126,7 @@
     section {
       padding: 75px 8%;
       text-align: center;
+      scroll-margin-top: 100px;
     }
 
     .section-title {
@@ -180,7 +191,10 @@
       font-size: 15px;
     }
 
-    textarea { height: 130px; resize: vertical; }
+    textarea {
+      height: 130px;
+      resize: vertical;
+    }
 
     button {
       width: 100%;
@@ -208,7 +222,9 @@
       box-shadow: 0 4px 15px rgba(0,0,0,0.3);
     }
 
-    .whatsapp-btn:hover { background: #128C7E; }
+    .whatsapp-btn:hover {
+      background: #128C7E;
+    }
 
     footer {
       background: #05050c;
@@ -217,7 +233,9 @@
       border-top: 1px solid #25213e;
     }
 
-    footer .logo { margin-bottom: 10px; }
+    footer .logo {
+      margin-bottom: 10px;
+    }
 
     @media(max-width: 650px) {
       header {
@@ -232,11 +250,24 @@
         gap: 12px;
       }
 
-      nav a { margin: 0; }
+      nav a {
+        margin: 0;
+      }
 
-      .hero { padding: 80px 20px; }
+      .hero {
+        padding: 80px 20px;
+      }
 
-      section { padding: 55px 20px; }
+      section {
+        padding: 55px 20px;
+      }
+
+      .whatsapp-btn {
+        bottom: 15px;
+        right: 12px;
+        padding: 11px 15px;
+        font-size: 13px;
+      }
     }
   </style>
 </head>
@@ -244,7 +275,12 @@
 <body>
 
   <header id="home">
-    <div class="logo">PRINCE WEB DESIGNS</div>
+    <a href="#home" class="logo">
+      <img
+        src="https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg/cloudinary-tools-uploads/bazom0cmpfobigqobayv"
+        alt="Prince Web Designs Logo"
+      >
+    </a>
 
     <nav>
       <a href="#home">Home</a>
@@ -364,7 +400,13 @@
   </a>
 
   <footer>
-    <div class="logo">PRINCE WEB DESIGNS</div>
+    <a href="#home" class="logo">
+      <img
+        src="https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg/cloudinary-tools-uploads/bazom0cmpfobigqobayv"
+        alt="Prince Web Designs Logo"
+      >
+    </a>
+
     <p>Creating modern digital experiences.</p>
     <p>© 2026 Prince Web Designs. All rights reserved.</p>
   </footer>
