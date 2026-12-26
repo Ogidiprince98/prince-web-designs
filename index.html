@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,149 +8,221 @@
 
   <style>
     * {
+      margin: 0;
+      padding: 0;
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background: #101827;
+      background: #080812;
       color: white;
       font-family: Arial, sans-serif;
-      margin: 0;
-      text-align: center;
+      line-height: 1.6;
     }
 
     header {
-      padding: 25px;
-      background: #172338;
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0d0d1b;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid #25213e;
     }
 
-    h1 {
-      color: orange;
-      font-size: 32px;
-    }
-
-    h2 {
-      color: orange;
-    }
-
-    nav {
-      background: #172338;
-      padding: 15px;
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      background: linear-gradient(90deg, #a855f7, #3b82f6);
+      -webkit-background-clip: text;
+      color: transparent;
     }
 
     nav a {
       color: white;
       text-decoration: none;
-      margin: 10px;
-      font-weight: bold;
-    }
-
-    nav a:hover {
-      color: orange;
-    }
-
-    .hero {
-      padding: 100px 20px;
-      background: linear-gradient(
-        rgba(16, 24, 39, 0.85),
-        rgba(16, 24, 39, 0.85)
-      ), url("https://images.unsplash.com/photo-1519389950473-47ba0277781c");
-
-      background-size: cover;
-      background-position: center;
-    }
-
-    .hero-image {
-      width: 100%;
-      max-width: 600px;
-      height: auto;
-      border-radius: 12px;
-      margin-bottom: 25px;
-    }
-
-    p {
-      color: #cccccc;
-      line-height: 1.7;
-    }
-
-    .about,
-    .services,
-    .portfolio,
-    .contact {
-      padding: 40px 20px;
-    }
-
-    .project,
-    .services div {
-      background: #172338;
-      padding: 20px;
-      margin: 15px;
-      border-radius: 10px;
-    }
-
-    button {
-      background: orange;
-      color: #101827;
-      border: none;
-      padding: 15px 25px;
-      border-radius: 8px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background: white;
-    }
-
-    #contactForm {
-      max-width: 450px;
-      margin: 20px auto;
-    }
-
-    #contactForm input,
-    #contactForm textarea {
-      width: 100%;
-      padding: 14px;
-      margin: 10px 0;
-      border: none;
-      border-radius: 8px;
-      font-size: 16px;
-    }
-
-    #contactForm textarea {
-      height: 120px;
-      resize: vertical;
-    }
-
-    footer {
-      background: #080f1c;
-      padding: 30px 15px;
-      text-align: center;
-      margin-top: 30px;
-    }
-
-    footer p {
-      color: #cccccc;
+      margin-left: 18px;
       font-size: 14px;
     }
 
-    @media (max-width: 600px) {
+    nav a:hover {
+      color: #a855f7;
+    }
+
+    .hero {
+      min-height: 550px;
+      padding: 110px 8%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background:
+        radial-gradient(circle at top left, #32105b, transparent 40%),
+        radial-gradient(circle at bottom right, #102c66, transparent 40%),
+        #080812;
+    }
+
+    .tag {
+      color: #c084fc;
+      border: 1px solid #7534a8;
+      border-radius: 30px;
+      padding: 7px 18px;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 7vw, 65px);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #c084fc, #60a5fa);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    p {
+      color: #b9b9ce;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      font-size: 17px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 25px;
+      background: linear-gradient(90deg, #9333ea, #2563eb);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px #7136b966;
+    }
+
+    section {
+      padding: 75px 8%;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+      margin-top: 35px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #17152a, #10172b);
+      padding: 30px 22px;
+      border: 1px solid #30264c;
+      border-radius: 14px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      border-color: #9b5de5;
+    }
+
+    .card h3 {
+      color: #c084fc;
+      margin-bottom: 12px;
+    }
+
+    .contact-box {
+      max-width: 550px;
+      margin: 30px auto 0;
+      background: #141326;
+      padding: 30px;
+      border-radius: 15px;
+      border: 1px solid #30264c;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 15px;
+      margin: 10px 0;
+      border: 1px solid #38304f;
+      border-radius: 8px;
+      background: #090916;
+      color: white;
+      font-size: 15px;
+    }
+
+    textarea {
+      height: 130px;
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      background: linear-gradient(90deg, #9333ea, #2563eb);
+      cursor: pointer;
+    }
+
+    footer {
+      background: #05050c;
+      padding: 30px 15px;
+      text-align: center;
+      border-top: 1px solid #25213e;
+    }
+
+    footer .logo {
+      margin-bottom: 10px;
+    }
+
+    @media(max-width: 650px) {
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
       nav a {
-        display: inline-block;
-        margin: 8px 5px;
-        font-size: 14px;
+        margin: 0;
       }
 
       .hero {
-        padding: 50px 15px;
+        padding: 80px 20px;
       }
 
-      .project {
-        margin: 10px 0;
-      }
-
-      h1 {
-        font-size: 26px;
+      section {
+        padding: 55px 20px;
       }
     }
   </style>
@@ -158,8 +230,9 @@
 
 <body>
 
-  <!-- HEADER -->
-  <header id="home">
+  <header>
+    <div class="logo">PRINCE WEB DESIGNS</div>
+
     <nav>
       <a href="#home">Home</a>
       <a href="#about">About</a>
@@ -167,118 +240,103 @@
       <a href="#portfolio">Portfolio</a>
       <a href="#contact">Contact</a>
     </nav>
-
-    <h1>PRINCE WEB DESIGNS</h1>
-    <p>Creative Digital Solutions</p>
   </header>
 
-  <!-- HOME SECTION -->
-  <section class="hero">
-    <h2>Welcome to My Website</h2>
+  <section class="hero" id="home">
+    <div class="tag">CREATIVE DIGITAL SOLUTIONS</div>
 
-    <img
-      src="https://images.unsplash.com/photo-1498050108023-c5249f4df085"
-      alt="Web developer working on a computer"
-      class="hero-image"
-    >
+    <h1>
+      We Build <span class="gradient-text">Digital</span><br>
+      Experiences
+    </h1>
 
     <p>
-      I create beautiful and modern websites
-      for businesses and individuals.
+      Welcome to Prince Web Designs. We create modern,
+      beautiful and responsive websites that help bring
+      ideas and businesses to life.
     </p>
 
-    <button onclick="alert('Thanks for visiting Prince Web Designs!')">
-      Explore My Work
-    </button>
+    <a href="#portfolio" class="btn">Explore My Work</a>
   </section>
 
-  <!-- ABOUT SECTION -->
-  <section id="about" class="about">
-    <h2>About Me</h2>
+  <section id="about">
+    <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
 
     <p>
-      My name is Prince. I am an aspiring
-      web developer passionate about
-      creating beautiful websites.
+      My name is Prince. I am a passionate aspiring web developer
+      learning to create beautiful and useful digital experiences.
     </p>
   </section>
 
-  <!-- SERVICES SECTION -->
-  <section id="services" class="services">
-    <h2>My Services</h2>
+  <section id="services">
+    <h2 class="section-title">My <span class="gradient-text">Services</span></h2>
 
-    <div>
-      <h3>Website Design</h3>
-      <p>I create modern and attractive websites.</p>
-    </div>
+    <div class="cards">
+      <div class="card">
+        <h3>Website Design</h3>
+        <p>Modern and attractive website layouts.</p>
+      </div>
 
-    <div>
-      <h3>Business Websites</h3>
-      <p>I help businesses build their online presence.</p>
-    </div>
+      <div class="card">
+        <h3>Business Websites</h3>
+        <p>Professional websites for businesses.</p>
+      </div>
 
-    <div>
-      <h3>Website Development</h3>
-      <p>I build useful and responsive web pages.</p>
-    </div>
-  </section>
-
-  <!-- PORTFOLIO SECTION -->
-  <section id="portfolio" class="portfolio">
-    <h2>My Projects</h2>
-
-    <p>Here are some examples of my website designs.</p>
-
-    <div class="project">
-      <h3>Business Website</h3>
-      <p>A modern website for a business.</p>
-    </div>
-
-    <div class="project">
-      <h3>Online Store</h3>
-      <p>A website where customers can explore products.</p>
-    </div>
-
-    <div class="project">
-      <h3>Personal Website</h3>
-      <p>A website to showcase someone's profile and work.</p>
+      <div class="card">
+        <h3>Web Development</h3>
+        <p>Responsive and useful web experiences.</p>
+      </div>
     </div>
   </section>
 
-  <!-- CONTACT SECTION -->
-  <section id="contact" class="contact">
-    <h2>Contact Me</h2>
+  <section id="portfolio">
+    <h2 class="section-title">My <span class="gradient-text">Projects</span></h2>
 
-    <p>
-      Interested in working with me?
-      Let's create something amazing.
-    </p>
+    <p>Some website concepts I am developing.</p>
 
-    <form id="contactForm">
-      <input type="text" placeholder="Your Name" required>
+    <div class="cards">
+      <div class="card">
+        <h3>Business Website</h3>
+        <p>A modern online presence for a business.</p>
+      </div>
 
-      <input type="email" placeholder="Your Email" required>
+      <div class="card">
+        <h3>Online Store</h3>
+        <p>A concept store for showcasing products.</p>
+      </div>
 
-      <textarea placeholder="Your Message" required></textarea>
-
-      <button type="submit">Send Message</button>
-    </form>
+      <div class="card">
+        <h3>Personal Website</h3>
+        <p>A personal space to showcase skills and work.</p>
+      </div>
+    </div>
   </section>
 
-  <!-- FOOTER -->
+  <section id="contact">
+    <h2 class="section-title">Let's <span class="gradient-text">Connect</span></h2>
+
+    <p>Have an idea? Let's talk about it.</p>
+
+    <div class="contact-box">
+      <form id="contactForm">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
   <footer>
-    <h3>PRINCE WEB DESIGNS</h3>
-    <p>Creating modern websites for everyone.</p>
+    <div class="logo">PRINCE WEB DESIGNS</div>
+    <p>Creating modern digital experiences.</p>
     <p>© 2026 Prince Web Designs. All rights reserved.</p>
   </footer>
 
-  <!-- JAVASCRIPT -->
   <script>
     document.getElementById("contactForm").addEventListener("submit", function(event) {
       event.preventDefault();
-
       alert("Thank you! Your message has been received.");
-
       this.reset();
     });
   </script>
