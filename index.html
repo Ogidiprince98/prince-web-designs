@@ -13,9 +13,7 @@
       box-sizing: border-box;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       background: #080812;
@@ -51,9 +49,7 @@
       font-size: 14px;
     }
 
-    nav a:hover {
-      color: #a855f7;
-    }
+    nav a:hover { color: #a855f7; }
 
     .hero {
       min-height: 550px;
@@ -127,6 +123,18 @@
       margin-bottom: 15px;
     }
 
+    .about-image {
+      width: 100%;
+      max-width: 500px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 2px solid #7534a8;
+      margin: 25px auto;
+      display: block;
+      box-shadow: 0 10px 35px rgba(147,51,234,0.2);
+    }
+
     .cards {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -172,10 +180,7 @@
       font-size: 15px;
     }
 
-    textarea {
-      height: 130px;
-      resize: vertical;
-    }
+    textarea { height: 130px; resize: vertical; }
 
     button {
       width: 100%;
@@ -189,6 +194,22 @@
       cursor: pointer;
     }
 
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: white;
+      padding: 14px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      z-index: 100;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .whatsapp-btn:hover { background: #128C7E; }
+
     footer {
       background: #05050c;
       padding: 30px 15px;
@@ -196,9 +217,7 @@
       border-top: 1px solid #25213e;
     }
 
-    footer .logo {
-      margin-bottom: 10px;
-    }
+    footer .logo { margin-bottom: 10px; }
 
     @media(max-width: 650px) {
       header {
@@ -213,24 +232,18 @@
         gap: 12px;
       }
 
-      nav a {
-        margin: 0;
-      }
+      nav a { margin: 0; }
 
-      .hero {
-        padding: 80px 20px;
-      }
+      .hero { padding: 80px 20px; }
 
-      section {
-        padding: 55px 20px;
-      }
+      section { padding: 55px 20px; }
     }
   </style>
 </head>
 
 <body>
 
-  <header>
+  <header id="home">
     <div class="logo">PRINCE WEB DESIGNS</div>
 
     <nav>
@@ -242,7 +255,7 @@
     </nav>
   </header>
 
-  <section class="hero" id="home">
+  <section class="hero">
     <div class="tag">CREATIVE DIGITAL SOLUTIONS</div>
 
     <h1>
@@ -260,7 +273,15 @@
   </section>
 
   <section id="about">
-    <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+    <h2 class="section-title">
+      About <span class="gradient-text">Me</span>
+    </h2>
+
+    <img
+      src="https://images.unsplash.com/photo-1498050108023-c5249f4df085"
+      alt="Web developer workspace"
+      class="about-image"
+    >
 
     <p>
       My name is Prince. I am a passionate aspiring web developer
@@ -269,7 +290,9 @@
   </section>
 
   <section id="services">
-    <h2 class="section-title">My <span class="gradient-text">Services</span></h2>
+    <h2 class="section-title">
+      My <span class="gradient-text">Services</span>
+    </h2>
 
     <div class="cards">
       <div class="card">
@@ -290,7 +313,9 @@
   </section>
 
   <section id="portfolio">
-    <h2 class="section-title">My <span class="gradient-text">Projects</span></h2>
+    <h2 class="section-title">
+      My <span class="gradient-text">Projects</span>
+    </h2>
 
     <p>Some website concepts I am developing.</p>
 
@@ -313,7 +338,9 @@
   </section>
 
   <section id="contact">
-    <h2 class="section-title">Let's <span class="gradient-text">Connect</span></h2>
+    <h2 class="section-title">
+      Let's <span class="gradient-text">Connect</span>
+    </h2>
 
     <p>Have an idea? Let's talk about it.</p>
 
@@ -326,6 +353,15 @@
       </form>
     </div>
   </section>
+
+  <a
+    href="https://wa.me/2349150164528"
+    class="whatsapp-btn"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Chat with us on WhatsApp
+  </a>
 
   <footer>
     <div class="logo">PRINCE WEB DESIGNS</div>
